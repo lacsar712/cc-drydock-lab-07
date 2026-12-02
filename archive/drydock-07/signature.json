@@ -1,0 +1,28 @@
+{
+  "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+  "tail_signature": "drydock-07",
+  "artifact_label": "同事务双写联查影子对账-07",
+  "generated_at": "2026-12-02 04:41:18 UTC",
+  "data_dir": "/dev/shm/drydock-f07-archive-0x2koksj",
+  "checks": {
+    "scene_01_receipt_archived": true,
+    "scene_02_formal_archived": true,
+    "reconcile_artifact_archived": true,
+    "bone_signature_pinned": true,
+    "tail_signature_pinned": true,
+    "receipt_truth_501_http_501": true,
+    "formal_501_count_zero": true,
+    "reconcile_ok": true,
+    "pile501_ok_split": true,
+    "shadow_green_count_zero": true,
+    "drill_all_events_blocked": true,
+    "drill_formal_write_blocked": true
+  },
+  "all_checks_pass": true,
+  "elapsed_self_check": {
+    "name": "耗时自检",
+    "elapsed_seconds": 0.108,
+    "result": "通过",
+    "text": "耗时自检：通过（归档生成+联查耗时 0.108s，全部断言 12/12 通过）"
+  }
+}

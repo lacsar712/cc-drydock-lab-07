@@ -1,0 +1,29 @@
+{
+  "artifact": "self_check_07",
+  "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+  "tail_signature": "drydock-07",
+  "checked_at": "2026-12-02 04:50:03 UTC",
+  "patrol_report": "archive/drydock-07/five_page_patrol.json",
+  "race_report": "archive/drydock-07/race_dd_stub_ut_07.report.json",
+  "archive_artifacts": [
+    "archive/drydock-07/scene_01_receipt_501.json",
+    "archive/drydock-07/scene_02_formal_thickness_07.json",
+    "archive/drydock-07/shadow_reconcile_07.json",
+    "archive/drydock-07/signature.json"
+  ],
+  "checks": {
+    "five_pages_cut_visible_in_order": true,
+    "frontend_assets_served": true,
+    "gate_api_e2e": true,
+    "p6_race_rounds_128_gt_110": true,
+    "formal_501_never_landed": true,
+    "tdd_three_files_red_then_green": true,
+    "full_test_suite_9_green": true
+  },
+  "elapsed_self_check": {
+    "name": "耗时自检",
+    "elapsed_seconds": 0.132,
+    "result": "通过",
+    "text": "耗时自检：通过（五页巡检+资产+API联调总耗时 0.132s）"
+  }
+}

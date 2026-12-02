@@ -17,6 +17,7 @@ from services.hull_thickness import list_readings, record_reading, thickness_ale
 from services.repair_ticket import close_work_order, list_work_orders, open_work_order
 from services.seaworth_cert import create_draft, issue_formal_from_draft, list_certificates
 from services.ship_registry import create_ship, get_ship, list_ships, ship_summary, update_ship_status
+from services import ut_pile_gate as f07_gate
 
 
 async def _parse_json(request: Request) -> dict[str, Any]:
@@ -31,6 +32,19 @@ async def _parse_json(request: Request) -> dict[str, Any]:
 
 async def _write_guard(request: Request) -> JSONResponse | None:
     return require_write(request)
+
+
+def _gate_blocked_response(exc: f07_gate.PileGateBlocked) -> JSONResponse:
+    return JSONResponse(
+        {
+            "ok": False,
+            "error": str(exc),
+            "gate_code": exc.gate_code,
+            "gate_key": exc.gate_key,
+            "bone_signature": f07_gate.BONE_SIGNATURE,
+        },
+        status_code=409,
+    )
 
 
 async def ships_list(request: Request) -> JSONResponse:
@@ -104,7 +118,15 @@ async def thickness_create(request: Request) -> JSONResponse:
     if denied:
         return denied
     payload = await _parse_json(request)
-    row = record_reading(payload, audit_actor(request))
+    try:
+        # F07：带桩码的正式厚度写口必须过「超声桩五零一禁粉饰闸」；
+        # 无桩码的手工读数保持原 hull_thickness 通路。
+        if payload.get("pile_code"):
+            row = f07_gate.attempt_formal_thickness(payload, audit_actor(request))
+        else:
+            row = record_reading(payload, audit_actor(request))
+    except f07_gate.PileGateBlocked as exc:
+        return _gate_blocked_response(exc)
     return JSONResponse({"ok": True, "item": row}, status_code=201)
 
 
@@ -181,9 +203,16 @@ async def certs_issue(request: Request) -> JSONResponse:
     draft_id = int(request.path_params["draft_id"])
     payload = await _parse_json(request)
     try:
-        row = issue_formal_from_draft(draft_id, payload.get("cert_no", ""), audit_actor(request))
+        row = issue_formal_from_draft(
+            draft_id,
+            payload.get("cert_no", ""),
+            audit_actor(request),
+            enforce_pile_gate=bool(payload.get("enforce_pile_gate")),
+        )
     except ValueError as exc:
         return JSONResponse({"error": str(exc)}, status_code=400)
+    except f07_gate.PileGateBlocked as exc:
+        return _gate_blocked_response(exc)
     return JSONResponse({"ok": True, "item": row})
 
 

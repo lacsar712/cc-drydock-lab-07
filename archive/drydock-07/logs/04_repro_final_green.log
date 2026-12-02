@@ -1,0 +1,21 @@
+========================================================================
+F07 复现夹具 · 骨签： drydock-07-超声桩五零一禁粉饰闸
+船： 浙甬运7 9311444 id= 3
+桩： UT-PILE-501  闸键： drydock-07:坞检快照:浙甬运7:UT-PILE-501
+超声桩真实回执： {"http_status": 501, "ok": false, "device": "船体超声测厚仪", "message": "坞区未接入真实超声总线，本接口仅为占位"}
+------------------------------------------------------------------------
+基线正式厚度列 UT-PILE-501 行数： 0
+动作一 粉饰声称『已测成功』→ gate= BLOCKED  decision= REJECT_WHITEWASH  blocked= True
+  回执 real_result= 失败  stub_http= 501
+  快照 state= BLOCKED_FAIL  real_tested= 0  rewrite= 1
+  事件自带正式读数： None
+动作二 厚度写口 → 闸拒: F07-PILE-501-BLOCKED 禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED_FAIL；失败桩不得粉饰成已测，正式厚度列不增。
+------------------------------------------------------------------------
+影子对账-07：ok= True
+  五零一分镜：state= BLOCKED_FAIL  real_tested= 0  formal_count= 0  shadow_count= 2  shadow_green= 0  reconcile= OK_SPLIT
+  green_fingerprints= []
+  false_greens= 0  mismatches= []
+正式厚度列 UT-PILE-501 最终行数： 0
+尾签： drydock-07
+========================================================================
+GREEN · 禁粉饰闸成立：五零一回执与厚度列分镜，粉饰影只旁列。

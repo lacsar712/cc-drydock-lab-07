@@ -1,0 +1,19 @@
+PASS  dispatcher login cookie obtained :: session=eyJkcnlkb2NrX3VzZXIiOiAiZGlzcGF0Y2hlciIsICJkcnlkb2NrX3JvbGUiOiAid3JpdGUifQ==.aw-j_w.RcwAVyvx6XK0U2C_QaMT1fgC5Tc
+PASS  window.F07Cut exposed
+PASS  renders bone signature
+PASS  renders tail signature
+PASS  renders ship/pile/gate key
+PASS  renders stub 501 truth
+PASS  renders reconcile label
+PASS  formal ledger shows 0 rows
+PASS  shadow table has rows :: 8 shadow rows
+PASS  pile reconcile table has UT-PILE-501/OK_SPLIT
+PASS  cert mode shows 4th cert button
+PASS  write buttons enabled for dispatcher
+PASS  no render error message
+PASS  click formal probe shows 409 block
+PASS  click cert enforce shows cross-module 409
+PASS  click evaluate shows REJECT_WHITEWASH
+PASS  no uncaught window errors
+
+JSDOM_SMOKE_PASS 17/17 -> archive/drydock-07/frontend_render_smoke.json

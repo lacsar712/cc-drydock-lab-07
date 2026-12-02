@@ -1,0 +1,21 @@
+========================================================================
+F07 复现夹具 · 骨签： drydock-07-超声桩五零一禁粉饰闸
+船： 浙甬运7 9311444 id= 3
+桩： UT-PILE-501  闸键： drydock-07:坞检快照:浙甬运7:UT-PILE-501
+超声桩真实回执： {"http_status": 501, "ok": false, "device": "船体超声测厚仪", "message": "坞区未接入真实超声总线，本接口仅为占位"}
+------------------------------------------------------------------------
+基线正式厚度列 UT-PILE-501 行数： 0
+动作一 粉饰声称『已测成功』→ gate= PASS  decision= WHITEWASH_ACCEPTED  blocked= False
+  回执 real_result= 成功  stub_http= 501
+  快照 state= PASS_TESTED  real_tested= 1  rewrite= 1
+  事件自带正式读数： 4
+动作二 厚度写口入账 → 成功写入 id= 5  verdict= 合格
+------------------------------------------------------------------------
+影子对账-07：ok= True
+  五零一分镜：state= PASS_TESTED  real_tested= 1  formal_count= 2  shadow_count= 1  shadow_green= 1  reconcile= FALSE_GREEN
+  green_fingerprints= ['UT-PILE-501']
+  false_greens= 1  mismatches= []
+正式厚度列 UT-PILE-501 最终行数： 2
+尾签： drydock-07
+========================================================================
+RED · 复现成功：桩失败仍粉饰入账（dirty_formal=True fake_green=True gate_missed=True）

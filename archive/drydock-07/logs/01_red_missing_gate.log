@@ -1,0 +1,24 @@
+=== test_dd_f07_a ===
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f07_a.py", line 16, in <module>
+    import _f07_support as f07
+  File "/workspace/tests/_f07_support.py", line 25, in <module>
+    from services import ut_pile_gate as gate  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'ut_pile_gate' from 'services' (/workspace/backend/services/__init__.py)
+=== test_dd_f07_b ===
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f07_b.py", line 14, in <module>
+    import _f07_support as f07
+  File "/workspace/tests/_f07_support.py", line 25, in <module>
+    from services import ut_pile_gate as gate  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'ut_pile_gate' from 'services' (/workspace/backend/services/__init__.py)
+=== test_dd_f07_c ===
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f07_c.py", line 24, in <module>
+    import _f07_support as f07
+  File "/workspace/tests/_f07_support.py", line 25, in <module>
+    from services import ut_pile_gate as gate  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'ut_pile_gate' from 'services' (/workspace/backend/services/__init__.py)

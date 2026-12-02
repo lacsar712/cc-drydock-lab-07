@@ -1,0 +1,199 @@
+{
+  "artifact": "five_page_patrol_07",
+  "title": "收工五页依次核07切口（船体测厚→适航放行证→船名册→进坞申请→修复工单）",
+  "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+  "tail_signature": "drydock-07",
+  "started_at": "2026-12-02 04:50:03 UTC",
+  "finished_at": "2026-12-02 04:50:03 UTC",
+  "base_url": "http://127.0.0.1:12926",
+  "page_order": [
+    "/hull-thickness",
+    "/seaworth-cert",
+    "/ships",
+    "/dock-intake",
+    "/repair-orders"
+  ],
+  "pages": [
+    {
+      "order": 1,
+      "name": "巡船体测厚",
+      "path": "/hull-thickness",
+      "mode": "hull",
+      "status": 200,
+      "bytes": 1893,
+      "elapsed_ms": 5.4,
+      "is_app_page": true,
+      "missing_markers": [],
+      "ok": true
+    },
+    {
+      "order": 2,
+      "name": "巡适航放行证",
+      "path": "/seaworth-cert",
+      "mode": "cert",
+      "status": 200,
+      "bytes": 1911,
+      "elapsed_ms": 5.0,
+      "is_app_page": true,
+      "missing_markers": [],
+      "ok": true
+    },
+    {
+      "order": 3,
+      "name": "巡船名册",
+      "path": "/ships",
+      "mode": "ships",
+      "status": 200,
+      "bytes": 1906,
+      "elapsed_ms": 5.2,
+      "is_app_page": true,
+      "missing_markers": [],
+      "ok": true
+    },
+    {
+      "order": 4,
+      "name": "巡进坞申请",
+      "path": "/dock-intake",
+      "mode": "dock",
+      "status": 200,
+      "bytes": 1935,
+      "elapsed_ms": 6.5,
+      "is_app_page": true,
+      "missing_markers": [],
+      "ok": true
+    },
+    {
+      "order": 5,
+      "name": "巡修复工单",
+      "path": "/repair-orders",
+      "mode": "repair",
+      "status": 200,
+      "bytes": 1915,
+      "elapsed_ms": 5.7,
+      "is_app_page": true,
+      "missing_markers": [],
+      "ok": true
+    }
+  ],
+  "assets": [
+    {
+      "asset": "/static/css/f07_gate.css",
+      "status": 200,
+      "bytes": 4134,
+      "missing_markers": [],
+      "ok": true
+    },
+    {
+      "asset": "/static/js/f07_cut.js",
+      "status": 200,
+      "bytes": 23297,
+      "missing_markers": [],
+      "ok": true
+    },
+    {
+      "asset": "/static/js/pages/hull_thickness.js",
+      "status": 200,
+      "bytes": 4556,
+      "missing_markers": [],
+      "ok": true
+    },
+    {
+      "asset": "/static/js/pages/ships.js",
+      "status": 200,
+      "bytes": 4692,
+      "missing_markers": [],
+      "ok": true
+    }
+  ],
+  "api_e2e": {
+    "steps": [
+      {
+        "step": "GET /api/ut-piles/f07/detail",
+        "ok": true,
+        "detail": {
+          "status": 200,
+          "gate_state": "BLOCKED_FAIL",
+          "real_tested": 0,
+          "formal_rows": 0,
+          "cert_draft": "SWC-2026-033-DR"
+        }
+      },
+      {
+        "step": "POST /api/ut-piles/evaluate 粉饰上报→200 BLOCKED",
+        "ok": true,
+        "detail": {
+          "status": 200,
+          "gate": "BLOCKED",
+          "decision": "REJECT_WHITEWASH",
+          "shadow_id": 265,
+          "error": null
+        }
+      },
+      {
+        "step": "POST /api/thickness 带桩码→409 F07-PILE-501-BLOCKED",
+        "ok": true,
+        "detail": {
+          "status": 409,
+          "gate_code": "F07-PILE-501-BLOCKED",
+          "error": "禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED_FAIL；失败桩不得粉饰成已测，正式厚"
+        }
+      },
+      {
+        "step": "POST /api/ut-piles/UT-PILE-501/rewrite→409 拒回刷",
+        "ok": true,
+        "detail": {
+          "status": 409,
+          "gate_code": "F07-PILE-501-BLOCKED"
+        }
+      },
+      {
+        "step": "POST cert issue enforce_pile_gate→409 F07-CERT-GATE-BLOCKED（跨模块）",
+        "ok": true,
+        "detail": {
+          "status": 409,
+          "gate_code": "F07-CERT-GATE-BLOCKED",
+          "draft_id": 1,
+          "error": "超声桩 UT-PILE-501 真实回执为失败（超声桩占位 HTTP 501 / ok=false），「drydock-07-超声桩五零一禁粉饰闸」闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED"
+        }
+      },
+      {
+        "step": "GET /api/ut-piles/reconcile→ok/OK_SPLIT/formal0/绿影0",
+        "ok": true,
+        "detail": {
+          "status": 200,
+          "ok": true,
+          "state": "OK_SPLIT",
+          "formal": 0,
+          "shadows": 267,
+          "green": 0,
+          "label": "同事务双写联查影子对账-07"
+        }
+      },
+      {
+        "step": "observer POST evaluate→403",
+        "ok": true,
+        "detail": {
+          "status": 403
+        }
+      },
+      {
+        "step": "observer POST /api/thickness→403",
+        "ok": true,
+        "detail": {
+          "status": 403
+        }
+      },
+      {
+        "step": "observer GET detail→200（只读可见切口）",
+        "ok": true,
+        "detail": {
+          "status": 200
+        }
+      }
+    ],
+    "all_ok": true
+  },
+  "elapsed_seconds": 0.132,
+  "all_pass": true,
+  "verdict": "PASS"
+}

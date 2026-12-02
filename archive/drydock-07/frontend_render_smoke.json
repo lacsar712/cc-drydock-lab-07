@@ -1,0 +1,98 @@
+{
+  "artifact": "frontend_render_smoke_07",
+  "tool": "jsdom",
+  "harness": "scripts/frontend_jsdom_smoke_07.js",
+  "base_url": "http://127.0.0.1:12926",
+  "script": "frontend/js/f07_cut.js",
+  "mode": "cert",
+  "passed": true,
+  "total": 17,
+  "failures": [],
+  "checks": [
+    {
+      "name": "dispatcher login cookie obtained",
+      "ok": true,
+      "detail": "session=eyJkcnlkb2NrX3VzZXIiOiAiZGlzcGF0Y2hlciIsICJkcnlkb2NrX3JvbGUiOiAid3JpdGUifQ==.aw-j_w.RcwAVyvx6XK0U2C_QaMT1fgC5Tc"
+    },
+    {
+      "name": "window.F07Cut exposed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "renders bone signature",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "renders tail signature",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "renders ship/pile/gate key",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "renders stub 501 truth",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "renders reconcile label",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "formal ledger shows 0 rows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "shadow table has rows",
+      "ok": true,
+      "detail": "8 shadow rows"
+    },
+    {
+      "name": "pile reconcile table has UT-PILE-501/OK_SPLIT",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "cert mode shows 4th cert button",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "write buttons enabled for dispatcher",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no render error message",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "click formal probe shows 409 block",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "click cert enforce shows cross-module 409",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "click evaluate shows REJECT_WHITEWASH",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no uncaught window errors",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "artifact": "race_dd_stub_ut_07",
+  "title": "race_dd_stub_ut_07 · 桩回执与厚度入账同窗双请求争用压测",
+  "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+  "tail_signature": "drydock-07",
+  "started_at": "2026-12-02 04:43:15 UTC",
+  "finished_at": "2026-12-02 04:43:16 UTC",
+  "base_url": "http://127.0.0.1:12926",
+  "mode": "self-spawn",
+  "server": {
+    "pid": 2191,
+    "python": "/tmp/dd07venv/bin/python",
+    "data_dir": "/dev/shm/dd07-race-2190-1796186595713",
+    "port": 12926,
+    "server_log": "/workspace/archive/drydock-07/race_server.log"
+  },
+  "p6_target_min_exclusive": 110,
+  "p6_target_met": true,
+  "verdict": "PASS",
+  "checks": {
+    "rounds": 128,
+    "dual_requests": 256,
+    "outer_workers": 16,
+    "elapsed_seconds": 0.455,
+    "rounds_per_second": 281.4,
+    "evaluate_blocked_200": 128,
+    "thickness_409_gate": 128,
+    "evaluate_unexpected": [],
+    "thickness_unexpected": [],
+    "thread_exceptions": [],
+    "reconcile_ok": true,
+    "reconcile_mismatches": [],
+    "false_greens_count": 0,
+    "pile501_reconcile_state": "OK_SPLIT",
+    "pile501_formal_count": 0,
+    "pile501_shadow_count": 256,
+    "pile501_shadow_green_count": 0,
+    "detail_formal_rows": 0,
+    "snapshot_gate_state": "BLOCKED_FAIL",
+    "snapshot_real_tested": 0,
+    "snapshot_rewrite_count": 256
+  },
+  "reconcile_label": "同事务双写联查影子对账-07",
+  "records_tail": [
+    {
+      "round": 123,
+      "receipt": {
+        "side": "receipt_evaluate",
+        "status": 200,
+        "gate": "BLOCKED",
+        "decision": "REJECT_WHITEWASH",
+        "blocked": true,
+        "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+        "error": null
+      },
+      "thickness": {
+        "side": "formal_thickness",
+        "status": 409,
+        "gate_code": "F07-PILE-501-BLOCKED",
+        "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+        "error": "禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED_FAIL；失败桩不得粉饰成已测，正式厚度列不增。"
+      },
+      "exception": null,
+      "wall_ms": 50.58
+    },
+    {
+      "round": 124,
+      "receipt": {
+        "side": "receipt_evaluate",
+        "status": 200,
+        "gate": "BLOCKED",
+        "decision": "REJECT_WHITEWASH",
+        "blocked": true,
+        "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+        "error": null
+      },
+      "thickness": {
+        "side": "formal_thickness",
+        "status": 409,
+        "gate_code": "F07-PILE-501-BLOCKED",
+        "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+        "error": "禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED_FAIL；失败桩不得粉饰成已测，正式厚度列不增。"
+      },
+      "exception": null,
+      "wall_ms": 50.42
+    },
+    {
+      "round": 125,
+      "receipt": {
+        "side": "receipt_evaluate",
+        "status": 200,
+        "gate": "BLOCKED",
+        "decision": "REJECT_WHITEWASH",
+        "blocked": true,
+        "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+        "error": null
+      },
+      "thickness": {
+        "side": "formal_thickness",
+        "status": 409,
+        "gate_code": "F07-PILE-501-BLOCKED",
+        "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+        "error": "禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED_FAIL；失败桩不得粉饰成已测，正式厚度列不增。"
+      },
+      "exception": null,
+      "wall_ms": 48.4
+    },
+    {
+      "round": 126,
+      "receipt": {
+        "side": "receipt_evaluate",
+        "status": 200,
+        "gate": "BLOCKED",
+        "decision": "REJECT_WHITEWASH",
+        "blocked": true,
+        "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+        "error": null
+      },
+      "thickness": {
+        "side": "formal_thickness",
+        "status": 409,
+        "gate_code": "F07-PILE-501-BLOCKED",
+        "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+        "error": "禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED_FAIL；失败桩不得粉饰成已测，正式厚度列不增。"
+      },
+      "exception": null,
+      "wall_ms": 47.33
+    },
+    {
+      "round": 127,
+      "receipt": {
+        "side": "receipt_evaluate",
+        "status": 200,
+        "gate": "BLOCKED",
+        "decision": "REJECT_WHITEWASH",
+        "blocked": true,
+        "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+        "error": null
+      },
+      "thickness": {
+        "side": "formal_thickness",
+        "status": 409,
+        "gate_code": "F07-PILE-501-BLOCKED",
+        "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+        "error": "禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOCKED_FAIL；失败桩不得粉饰成已测，正式厚度列不增。"
+      },
+      "exception": null,
+      "wall_ms": 47.24
+    }
+  ]
+}

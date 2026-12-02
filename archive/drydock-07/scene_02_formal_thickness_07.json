@@ -1,0 +1,36 @@
+{
+  "scene": "分镜二 · 正式厚度账册（thickness_readings 正式列）",
+  "label": "同事务双写联查影子对账-07",
+  "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+  "tail_signature": "drydock-07",
+  "archived_at": "2026-12-02 04:41:18 UTC",
+  "ship": {
+    "name": "浙甬运7",
+    "imo": "9311444",
+    "id": 3
+  },
+  "pile_code": "UT-PILE-501",
+  "formal_rows_for_pile_501": [],
+  "pile_501_formal_count": 0,
+  "official_ledger_ship_rows": [
+    {
+      "id": 3,
+      "ship_id": 3,
+      "zone_code": "D-BOT-03",
+      "plate_side": "底板",
+      "reading_mm": 8.6,
+      "min_allow_mm": 9.0,
+      "verdict": "不合格",
+      "pile_code": null,
+      "source": "manual"
+    }
+  ],
+  "official_ledger_total_rows": 3,
+  "constraints": [
+    "thickness_readings.pile_code 部分唯一索引 ux_thickness_pile_code（WHERE pile_code IS NOT NULL），一桩一正式额度",
+    "带 pile_code 的正式写口必须经 ut_pile_gate.attempt_formal_thickness：快照 PASS_TESTED 且 real_tested=1 才放行",
+    "UT-PILE-501 真实边为失败（BLOCKED_FAIL），故正式列恒 0 行；粉饰影只在 pile_whitewash_shadows 旁列",
+    "无 pile_code 的手工读数保持 hull_thickness 原通路，种子 3 条原始板厚不受影响"
+  ],
+  "archive_note": "五零一回执与厚度正式额度分镜归档：本场景只含正式账册；失败桩不得吃进正式厚度。"
+}

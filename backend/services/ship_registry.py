@@ -79,3 +79,13 @@ def ship_summary() -> list[dict[str, Any]]:
             FROM ships GROUP BY dock_status ORDER BY cnt DESC
             """,
         )
+
+
+def ship_gate_summary(ship_id: int) -> dict[str, Any]:
+    """F07 船名册读口：并读「超声桩五零一禁粉饰闸」同一闸真相。
+
+    假绿不得只在 dock_intake 单点堵：船名册/测厚/适航三处都读这份闸摘要。
+    """
+    from services.ut_pile_gate import ship_gate_summary as _gate_summary
+
+    return _gate_summary(ship_id)

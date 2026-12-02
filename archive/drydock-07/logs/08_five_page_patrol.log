@@ -1,0 +1,29 @@
+==============================================================================
+收工五页 07 切口巡检（顺序固定） base=http://127.0.0.1:12926
+骨签 drydock-07-超声桩五零一禁粉饰闸 | 尾签 drydock-07
+==============================================================================
+✅ 第1站 巡船体测厚 /hull-thickness HTTP 200 5.4ms mode=hull 标记齐全
+✅ 第2站 巡适航放行证 /seaworth-cert HTTP 200 5.0ms mode=cert 标记齐全
+✅ 第3站 巡船名册 /ships HTTP 200 5.2ms mode=ships 标记齐全
+✅ 第4站 巡进坞申请 /dock-intake HTTP 200 6.5ms mode=dock 标记齐全
+✅ 第5站 巡修复工单 /repair-orders HTTP 200 5.7ms mode=repair 标记齐全
+------------------------------------------------------------------------------
+✅ 静态资产 /static/css/f07_gate.css HTTP 200 4134B
+✅ 静态资产 /static/js/f07_cut.js HTTP 200 23297B
+✅ 静态资产 /static/js/pages/hull_thickness.js HTTP 200 4556B
+✅ 静态资产 /static/js/pages/ships.js HTTP 200 4692B
+------------------------------------------------------------------------------
+✅ API GET /api/ut-piles/f07/detail :: {"status": 200, "gate_state": "BLOCKED_FAIL", "real_tested": 0, "formal_rows": 0, "cert_draft": "SWC-2026-033-DR"}
+✅ API POST /api/ut-piles/evaluate 粉饰上报→200 BLOCKED :: {"status": 200, "gate": "BLOCKED", "decision": "REJECT_WHITEWASH", "shadow_id": 265, "error": null}
+✅ API POST /api/thickness 带桩码→409 F07-PILE-501-BLOCKED :: {"status": 409, "gate_code": "F07-PILE-501-BLOCKED", "error": "禁粉饰闸拒绝正式厚度入账：UT-PILE-501 真实桩回执为失败（超声桩占位 HTTP 501），坞检快照闸键 drydock-07:坞检快照:浙甬运7:UT-PILE-501 处于 BLOC
+✅ API POST /api/ut-piles/UT-PILE-501/rewrite→409 拒回刷 :: {"status": 409, "gate_code": "F07-PILE-501-BLOCKED"}
+✅ API POST cert issue enforce_pile_gate→409 F07-CERT-GATE-BLOCKED（跨模块） :: {"status": 409, "gate_code": "F07-CERT-GATE-BLOCKED", "draft_id": 1, "error": "超声桩 UT-PILE-501 真实回执为失败（超声桩占位 HTTP 501 / ok=false），「drydock-07-超声桩五零一禁粉饰闸」闸键 dryd
+✅ API GET /api/ut-piles/reconcile→ok/OK_SPLIT/formal0/绿影0 :: {"status": 200, "ok": true, "state": "OK_SPLIT", "formal": 0, "shadows": 267, "green": 0, "label": "同事务双写联查影子对账-07"}
+✅ API observer POST evaluate→403 :: {"status": 403}
+✅ API observer POST /api/thickness→403 :: {"status": 403}
+✅ API observer GET detail→200（只读可见切口） :: {"status": 200}
+------------------------------------------------------------------------------
+巡检报告：archive/drydock-07/five_page_patrol.json
+自检报告：archive/drydock-07/self_check.json
+耗时自检：通过（五页巡检+资产+API联调总耗时 0.132s）
+收工五页依次核07切口：全部通过。尾签 drydock-07

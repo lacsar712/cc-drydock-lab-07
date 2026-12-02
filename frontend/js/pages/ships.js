@@ -11,14 +11,46 @@
       return items;
     });
   }
+  function loadGateMap() {
+    return UI.apiGet("/api/ut-piles/overview").then(function (ov) {
+      var map = {};
+      (ov.snapshots || []).forEach(function (s) {
+        map[s.ship_id] = s;
+      });
+      if (ov.f07 && ov.f07.summary) {
+        map[ov.f07.summary.ship_id] = ov.f07.summary;
+      }
+      return map;
+    }).catch(function () { return {}; });
+  }
+  function gatePill(row) {
+    var g = row._f07Gate;
+    var span = document.createElement("span");
+    if (!g || !g.pile_code) {
+      span.className = "pill";
+      span.textContent = "无桩闸";
+      return span;
+    }
+    var open = g.f07_gate_open || g.gate_state === "PASS_TESTED";
+    span.className = "pill " + (open ? "f07-pill-pass" : "f07-pill-block");
+    span.textContent = g.pile_code + " · " + (open ? "真实已测" : "禁粉饰闸BLOCKED");
+    span.title = g.block_reason || ("gate_key=" + g.gate_key);
+    return span;
+  }
   function render() {
-    loadRows().then(function (items) {
+    Promise.all([loadRows(), loadGateMap()]).then(function (results) {
+      var items = results[0] || [];
+      var gateMap = results[1] || {};
+      items.forEach(function (row) {
+        row._f07Gate = gateMap[row.id] || null;
+      });
       UI.renderTable("data-table", [
         { key: 'ship_name', label: '船名' },
         { key: 'imo_code', label: 'IMO' },
         { key: 'ship_type', label: '类型' },
         { key: 'dock_status', label: '坞修状态' },
         { key: 'gross_tonnage', label: '总吨' },
+        { key: '_f07Gate', label: '07 超声桩闸（共享真相）', render: function (_v, row) { return gatePill(row); } },
       ], items);
     }).catch(function (err) {
       UI.flash(err.message || "加载失败", true);

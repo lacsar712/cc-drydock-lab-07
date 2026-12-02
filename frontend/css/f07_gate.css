@@ -1,0 +1,95 @@
+/* F07 超声桩五零一禁粉饰闸 · 07 切口分镜样式（五页共用） */
+.f07-cut-panel { border-left: 4px solid var(--steel-blue, #3d6a8f); }
+.f07-bone-chip {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #1f3a52, #3d6a8f);
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+}
+.f07-cut-host { font-size: 0.92rem; }
+.f07-idbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  align-items: center;
+  background: #eef3f8;
+  border: 1px solid var(--border, #d7e0ea);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.9rem;
+}
+.f07-idbar .f07-k { color: #5c6d7e; }
+.f07-idbar .f07-v { font-weight: 600; color: var(--steel-rail, #1f3a52); }
+.f07-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
+.f07-signatures { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.f07-sig {
+  border: 1px dashed #3d6a8f;
+  background: #f4f8fc;
+  color: #1f3a52;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+}
+.f07-sig b { color: #b3402f; }
+.f07-scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.9rem; margin-bottom: 0.9rem; }
+.f07-scene {
+  border: 1px solid var(--border, #d7e0ea);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  background: #fbfdff;
+}
+.f07-scene h3 { margin: 0 0 0.55rem; font-size: 0.95rem; color: var(--steel-blue, #2c5274); }
+.f07-scene .f07-row { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.18rem 0; border-bottom: 1px dotted #e2e9f1; }
+.f07-scene .f07-row:last-child { border-bottom: none; }
+.f07-scene .f07-row .f07-k { color: #5c6d7e; flex-shrink: 0; }
+.f07-badge {
+  display: inline-block;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.f07-badge-block { background: #fde8e8; color: #b3261e; border: 1px solid #f3b8b2; }
+.f07-badge-pass { background: #d8f3e3; color: #1c7a43; border: 1px solid #a9e2c3; }
+.f07-badge-side { background: #fff3df; color: #9a5b06; border: 1px solid #f2d29a; }
+.f07-badge-muted { background: #e8eef5; color: #4a5f73; border: 1px solid #d2dde8; }
+.f07-reconcile {
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.9rem;
+  font-weight: 600;
+}
+.f07-reconcile.ok { background: #eaf7ef; color: #1c7a43; border: 1px solid #b7e4c9; }
+.f07-reconcile.bad { background: #fde8e8; color: #b3261e; border: 1px solid #f3b8b2; }
+.f07-table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+.f07-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.f07-table th, .f07-table td { border-bottom: 1px solid var(--border, #d7e0ea); padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
+.f07-table th { background: #eef3f8; color: var(--steel-rail, #1f3a52); }
+.f07-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.4rem 0 0.7rem; }
+.f07-btn {
+  padding: 0.48rem 1rem;
+  border-radius: 5px;
+  border: 1px solid var(--steel-blue, #2c5274);
+  background: var(--steel-blue, #2c5274);
+  color: #fff;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.f07-btn:hover { background: var(--steel-blue-light, #3d6a8f); }
+.f07-btn.f07-btn-warn { background: #fff; color: #b3261e; border-color: #d98b84; }
+.f07-btn.f07-btn-warn:hover { background: #fde8e8; }
+.f07-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.f07-msg { border-radius: 6px; padding: 0.55rem 0.85rem; font-size: 0.88rem; margin-top: 0.4rem; white-space: pre-wrap; word-break: break-all; }
+.f07-msg.ok { background: #eaf7ef; color: #1c7a43; border: 1px solid #b7e4c9; }
+.f07-msg.err { background: #fde8e8; color: #b3261e; border: 1px solid #f3b8b2; }
+.f07-msg.info { background: #eef3f8; color: #33506b; border: 1px solid #d2dde8; }
+.f07-note { font-size: 0.84rem; color: #5c6d7e; line-height: 1.6; margin: 0.3rem 0 0; }
+.f07-pill-block { background: #fde8e8 !important; color: #b3261e !important; }
+.f07-pill-pass { background: #d8f3e3 !important; color: #1c7a43 !important; }

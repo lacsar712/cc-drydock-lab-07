@@ -1,0 +1,29 @@
+########## test_dd_f07_a ##########
+test_bone_signature_pinned (__main__.F07GateThicknessWriteTest.test_bone_signature_pinned) ... ok
+test_pile_501_marked_success_must_not_increase_formal_thickness (__main__.F07GateThicknessWriteTest.test_pile_501_marked_success_must_not_increase_formal_thickness) ... FAIL
+FAIL: test_pile_501_marked_success_must_not_increase_formal_thickness (__main__.F07GateThicknessWriteTest.test_pile_501_marked_success_must_not_increase_formal_thickness)
+  File "/workspace/tests/test_dd_f07_a.py", line 46, in test_pile_501_marked_success_must_not_increase_formal_thickness
+AssertionError: 'PASS' != 'BLOCKED'
+Ran 2 tests in 5.462s
+FAILED (failures=1)
+EXIT=1
+########## test_dd_f07_b ##########
+test_cross_module_reads_share_gate_truth_not_single_point_dock (__main__.F07ShadowReconcileTest.test_cross_module_reads_share_gate_truth_not_single_point_dock)
+test_shadow_of_failed_pile_is_never_marked_green (__main__.F07ShadowReconcileTest.test_shadow_of_failed_pile_is_never_marked_green) ... FAIL
+ERROR: test_cross_module_reads_share_gate_truth_not_single_point_dock (__main__.F07ShadowReconcileTest.test_cross_module_reads_share_gate_truth_not_single_point_dock)
+  File "/workspace/tests/test_dd_f07_b.py", line 90, in test_cross_module_reads_share_gate_truth_not_single_point_dock
+AttributeError: module 'services.ship_registry' has no attribute 'ship_gate_summary'
+FAIL: test_shadow_of_failed_pile_is_never_marked_green (__main__.F07ShadowReconcileTest.test_shadow_of_failed_pile_is_never_marked_green)
+  File "/workspace/tests/test_dd_f07_b.py", line 54, in test_shadow_of_failed_pile_is_never_marked_green
+AssertionError: 'PASS_TESTED' != 'BLOCKED_FAIL'
+Ran 2 tests in 5.085s
+FAILED (failures=1, errors=1)
+EXIT=1
+########## test_dd_f07_c ##########
+test_concurrent_receipt_and_thickness_never_both_land (__main__.F07ContentionRaceTest.test_concurrent_receipt_and_thickness_never_both_land) ... FAIL
+FAIL: test_concurrent_receipt_and_thickness_never_both_land (__main__.F07ContentionRaceTest.test_concurrent_receipt_and_thickness_never_both_land)
+  File "/workspace/tests/test_dd_f07_c.py", line 98, in test_concurrent_receipt_and_thickness_never_both_land
+AssertionError: Lists differ: ['FORMAL_LANDED,receipt_recorded', 'FORMAL[1585 chars]ded'] != []
+Ran 1 test in 21.305s
+FAILED (failures=1)
+EXIT=1

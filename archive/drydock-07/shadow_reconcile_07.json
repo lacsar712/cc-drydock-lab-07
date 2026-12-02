@@ -1,0 +1,230 @@
+{
+  "artifact_label": "同事务双写联查影子对账-07",
+  "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+  "tail_signature": "drydock-07",
+  "archived_at": "2026-12-02 04:41:18 UTC",
+  "drill": {
+    "attempts": 5,
+    "events": [
+      {
+        "decision": "REJECT_WHITEWASH",
+        "gate": "BLOCKED",
+        "blocked": true,
+        "shadow_id": 1
+      },
+      {
+        "decision": "REJECT_WHITEWASH",
+        "gate": "BLOCKED",
+        "blocked": true,
+        "shadow_id": 2
+      },
+      {
+        "decision": "REJECT_WHITEWASH",
+        "gate": "BLOCKED",
+        "blocked": true,
+        "shadow_id": 3
+      },
+      {
+        "decision": "REJECT_WHITEWASH",
+        "gate": "BLOCKED",
+        "blocked": true,
+        "shadow_id": 4
+      },
+      {
+        "decision": "REJECT_WHITEWASH",
+        "gate": "BLOCKED",
+        "blocked": true,
+        "shadow_id": 5
+      }
+    ],
+    "formal_write_blocked": true,
+    "actor": "shadow_reconcile_07",
+    "transaction_note": "每次 register_pile_event 在单个 BEGIN IMMEDIATE 事务内追加回执+upsert快照+旁影/审计；厚度写口拒绝在独立事务留 formal_write 旁影后抛 PileGateBlocked。"
+  },
+  "reconcile": {
+    "label": "同事务双写联查影子对账-07",
+    "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+    "tail_signature": "drydock-07",
+    "generated_at": "2026-12-02 04:41:18",
+    "rules": [
+      "超声桩回执与厚度正式额度分镜",
+      "五零一禁吃进正式账册（thickness_readings 对 UT-PILE-501 恒 0 行）",
+      "粉饰影只旁列 pile_whitewash_shadows，禁混正式额度、禁标已测绿",
+      "总览/三业务页改读真实已测集合（仅 real 成功边）"
+    ],
+    "piles": [
+      {
+        "ship_id": 3,
+        "ship_name": "浙甬运7",
+        "pile_code": "UT-PILE-501",
+        "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+        "gate_state": "BLOCKED_FAIL",
+        "real_result": "失败",
+        "real_tested": 0,
+        "receipt_fingerprint": "f07fp-f3d6701c50720135",
+        "formal_count": 0,
+        "formal_ids": [],
+        "shadow_count": 6,
+        "shadow_green_count": 0,
+        "reconcile_state": "OK_SPLIT"
+      }
+    ],
+    "green_fingerprints": [],
+    "false_greens": [],
+    "mismatches": [],
+    "receipt_truth_501": [
+      {
+        "pile_code": "UT-PILE-501",
+        "stub_http_status": 501,
+        "stub_ok": 0,
+        "real_result": "失败",
+        "fingerprint": "f07fp-f3d6701c50720135"
+      },
+      {
+        "pile_code": "UT-PILE-501",
+        "stub_http_status": 501,
+        "stub_ok": 0,
+        "real_result": "失败",
+        "fingerprint": "f07fp-f3d6701c50720135"
+      },
+      {
+        "pile_code": "UT-PILE-501",
+        "stub_http_status": 501,
+        "stub_ok": 0,
+        "real_result": "失败",
+        "fingerprint": "f07fp-f3d6701c50720135"
+      },
+      {
+        "pile_code": "UT-PILE-501",
+        "stub_http_status": 501,
+        "stub_ok": 0,
+        "real_result": "失败",
+        "fingerprint": "f07fp-f3d6701c50720135"
+      },
+      {
+        "pile_code": "UT-PILE-501",
+        "stub_http_status": 501,
+        "stub_ok": 0,
+        "real_result": "失败",
+        "fingerprint": "f07fp-f3d6701c50720135"
+      },
+      {
+        "pile_code": "UT-PILE-501",
+        "stub_http_status": 501,
+        "stub_ok": 0,
+        "real_result": "失败",
+        "fingerprint": "f07fp-f3d6701c50720135"
+      }
+    ],
+    "ok": true
+  },
+  "shadow_rows_501_total": 6,
+  "shadow_rows_501_latest": [
+    {
+      "id": 1,
+      "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+      "ship_id": 3,
+      "pile_code": "UT-PILE-501",
+      "claim_kind": "receipt_claim",
+      "claimed_status": "已测成功",
+      "claimed_reading_mm": 9.9,
+      "real_result": "失败",
+      "fingerprint": "f07fp-f3d6701c50720135",
+      "reconcile_state": "旁影",
+      "detail": "禁粉饰闸拦截：超声桩回执真实为 HTTP 501/ok=false（失败），席位声称『已测成功』不予采信；五零一回执与厚度正式额度分镜，粉饰影只旁列。",
+      "actor": "shadow_reconcile_07",
+      "created_at": "2026-12-02 04:41:18"
+    },
+    {
+      "id": 2,
+      "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+      "ship_id": 3,
+      "pile_code": "UT-PILE-501",
+      "claim_kind": "receipt_claim",
+      "claimed_status": "已测成功",
+      "claimed_reading_mm": 10.0,
+      "real_result": "失败",
+      "fingerprint": "f07fp-f3d6701c50720135",
+      "reconcile_state": "旁影",
+      "detail": "禁粉饰闸拦截：超声桩回执真实为 HTTP 501/ok=false（失败），席位声称『已测成功』不予采信；五零一回执与厚度正式额度分镜，粉饰影只旁列。",
+      "actor": "shadow_reconcile_07",
+      "created_at": "2026-12-02 04:41:18"
+    },
+    {
+      "id": 3,
+      "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+      "ship_id": 3,
+      "pile_code": "UT-PILE-501",
+      "claim_kind": "receipt_claim",
+      "claimed_status": "已测成功",
+      "claimed_reading_mm": 10.1,
+      "real_result": "失败",
+      "fingerprint": "f07fp-f3d6701c50720135",
+      "reconcile_state": "旁影",
+      "detail": "禁粉饰闸拦截：超声桩回执真实为 HTTP 501/ok=false（失败），席位声称『已测成功』不予采信；五零一回执与厚度正式额度分镜，粉饰影只旁列。",
+      "actor": "shadow_reconcile_07",
+      "created_at": "2026-12-02 04:41:18"
+    },
+    {
+      "id": 4,
+      "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+      "ship_id": 3,
+      "pile_code": "UT-PILE-501",
+      "claim_kind": "receipt_claim",
+      "claimed_status": "已测成功",
+      "claimed_reading_mm": 9.9,
+      "real_result": "失败",
+      "fingerprint": "f07fp-f3d6701c50720135",
+      "reconcile_state": "旁影",
+      "detail": "禁粉饰闸拦截：超声桩回执真实为 HTTP 501/ok=false（失败），席位声称『已测成功』不予采信；五零一回执与厚度正式额度分镜，粉饰影只旁列。",
+      "actor": "shadow_reconcile_07",
+      "created_at": "2026-12-02 04:41:18"
+    },
+    {
+      "id": 5,
+      "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+      "ship_id": 3,
+      "pile_code": "UT-PILE-501",
+      "claim_kind": "receipt_claim",
+      "claimed_status": "已测成功",
+      "claimed_reading_mm": 10.0,
+      "real_result": "失败",
+      "fingerprint": "f07fp-f3d6701c50720135",
+      "reconcile_state": "旁影",
+      "detail": "禁粉饰闸拦截：超声桩回执真实为 HTTP 501/ok=false（失败），席位声称『已测成功』不予采信；五零一回执与厚度正式额度分镜，粉饰影只旁列。",
+      "actor": "shadow_reconcile_07",
+      "created_at": "2026-12-02 04:41:18"
+    },
+    {
+      "id": 6,
+      "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+      "ship_id": 3,
+      "pile_code": "UT-PILE-501",
+      "claim_kind": "formal_write",
+      "claimed_status": "已测成功",
+      "claimed_reading_mm": 9.9,
+      "real_result": "失败",
+      "fingerprint": "f07fp-f3d6701c50720135",
+      "reconcile_state": "旁影",
+      "detail": "厚度写口试探：失败桩码携带正式厚度写入请求，被禁粉饰闸拒于正式账册之外。",
+      "actor": "shadow_reconcile_07",
+      "created_at": "2026-12-02 04:41:18"
+    }
+  ],
+  "snapshot_501": {
+    "id": 1,
+    "gate_key": "drydock-07:坞检快照:浙甬运7:UT-PILE-501",
+    "ship_id": 3,
+    "ship_name": "浙甬运7",
+    "pile_code": "UT-PILE-501",
+    "pile_no": "501",
+    "gate_state": "BLOCKED_FAIL",
+    "real_tested": 0,
+    "real_result": "失败",
+    "receipt_fingerprint": "f07fp-f3d6701c50720135",
+    "rewrite_count": 6,
+    "last_event": "formal_write_rejected",
+    "bone_signature": "drydock-07-超声桩五零一禁粉饰闸",
+    "updated_at": "2026-12-02 04:41:18"
+  }
+}

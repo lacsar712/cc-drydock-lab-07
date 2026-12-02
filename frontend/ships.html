@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>坞检台 · 船名册</title>
   <link rel="stylesheet" href="/static/css/drydock.css" />
+  <link rel="stylesheet" href="/static/css/f07_gate.css" />
 </head>
 <body class="app-shell">
   <aside id="rail-nav" class="rail steel-blue"></aside>
@@ -15,6 +16,10 @@
       <p id="session-banner" class="session-banner">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash-bar hidden"></div>
+    <section class="panel f07-cut-panel">
+      <h2>07 切口 · 船名册跨模块读闸（浙甬运7 / UT-PILE-501） <span class="f07-bone-chip">骨签 drydock-07-超声桩五零一禁粉饰闸 · 尾签 drydock-07</span></h2>
+      <div id="f07-cut" class="f07-cut-host" data-mode="ships"></div>
+    </section>
     <section class="panel">
       <h2>当前数据</h2>
       <div id="data-table" class="table-host"></div>
@@ -34,5 +39,6 @@
   </div>
   <script src="/static/js/common.js"></script>
   <script src="/static/js/pages/ships.js"></script>
+  <script src="/static/js/f07_cut.js"></script>
 </body>
 </html>

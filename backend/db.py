@@ -47,8 +47,13 @@ CREATE TABLE IF NOT EXISTS thickness_readings (
     gauge_serial TEXT,
     taken_at TEXT NOT NULL,
     measured_by TEXT NOT NULL,
-    verdict TEXT NOT NULL
+    verdict TEXT NOT NULL,
+    pile_code TEXT,
+    source TEXT NOT NULL DEFAULT 'manual'
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_thickness_pile_code
+    ON thickness_readings(pile_code) WHERE pile_code IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS defect_grades (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -119,6 +124,64 @@ CREATE TABLE IF NOT EXISTS audit_log (
     detail TEXT,
     created_at TEXT NOT NULL
 );
+
+-- F07 超声桩回执账（分镜一：设备真实回执，只认真实总线结果）
+CREATE TABLE IF NOT EXISTS ut_pile_receipts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ship_id INTEGER NOT NULL REFERENCES ships(id),
+    pile_code TEXT NOT NULL,
+    pile_no TEXT,
+    gate_key TEXT NOT NULL,
+    gauge_serial TEXT,
+    stub_http_status INTEGER NOT NULL,
+    stub_ok INTEGER NOT NULL,
+    real_result TEXT NOT NULL,
+    claimed_status TEXT,
+    reading_mm REAL,
+    min_allow_mm REAL,
+    fingerprint TEXT NOT NULL,
+    raw_json TEXT,
+    received_at TEXT NOT NULL
+);
+
+-- F07 坞检快照表：桩失败闸键落此表，BLOCKED_FAIL 拒回刷
+CREATE TABLE IF NOT EXISTS dock_inspection_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    gate_key TEXT NOT NULL UNIQUE,
+    ship_id INTEGER NOT NULL REFERENCES ships(id),
+    ship_name TEXT,
+    pile_code TEXT NOT NULL,
+    pile_no TEXT,
+    gate_state TEXT NOT NULL,
+    real_tested INTEGER NOT NULL DEFAULT 0,
+    real_result TEXT,
+    receipt_fingerprint TEXT,
+    rewrite_count INTEGER NOT NULL DEFAULT 0,
+    last_event TEXT,
+    bone_signature TEXT,
+    updated_at TEXT NOT NULL,
+    UNIQUE(ship_id, pile_code)
+);
+
+-- F07 坞旁旁路账册：粉饰旁影只旁列，永不入正式 thickness_readings
+CREATE TABLE IF NOT EXISTS pile_whitewash_shadows (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    gate_key TEXT NOT NULL,
+    ship_id INTEGER NOT NULL REFERENCES ships(id),
+    pile_code TEXT NOT NULL,
+    claim_kind TEXT NOT NULL,
+    claimed_status TEXT,
+    claimed_reading_mm REAL,
+    real_result TEXT NOT NULL,
+    fingerprint TEXT,
+    reconcile_state TEXT NOT NULL DEFAULT '旁影',
+    detail TEXT,
+    actor TEXT,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_pile_shadows_pile ON pile_whitewash_shadows(pile_code);
+CREATE INDEX IF NOT EXISTS idx_pile_receipts_pile ON ut_pile_receipts(pile_code);
 """
 
 
@@ -131,11 +194,16 @@ def row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
 
 
 @contextmanager
-def connect() -> Iterator[sqlite3.Connection]:
+def connect(immediate: bool = False) -> Iterator[sqlite3.Connection]:
+    """打开连接。immediate=True 时以 BEGIN IMMEDIATE 取写锁，
+    供 F07 闸的「回执+快照+旁影/正式列」同事务双写做争用串行化。"""
     ensure_data_dir()
-    conn = sqlite3.connect(str(DB_PATH))
+    conn = sqlite3.connect(str(DB_PATH), timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA busy_timeout = 30000")
+    if immediate:
+        conn.execute("BEGIN IMMEDIATE")
     try:
         yield conn
         conn.commit()
@@ -146,9 +214,27 @@ def connect() -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
+def _migrate(conn: sqlite3.Connection) -> None:
+    """旧库补列（CREATE TABLE IF NOT EXISTS 不会改已存在的表）。"""
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(thickness_readings)").fetchall()}
+    if "pile_code" not in cols:
+        conn.execute("ALTER TABLE thickness_readings ADD COLUMN pile_code TEXT")
+    if "source" not in cols:
+        conn.execute("ALTER TABLE thickness_readings ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
+
+
 def init_schema() -> None:
-    with connect() as conn:
-        conn.executescript(SCHEMA_SQL)
+    # 显式单事务执行整段 DDL：慢 fsync 介质上避免每条 CREATE 各自提交（每次 commit 都 fsync）。
+    ensure_data_dir()
+    conn = sqlite3.connect(str(DB_PATH), timeout=30.0, isolation_level=None)
+    conn.row_factory = sqlite3.Row
+    try:
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.execute("PRAGMA busy_timeout = 30000")
+        conn.executescript("BEGIN;\n" + SCHEMA_SQL + "\nCOMMIT;")
+        _migrate(conn)
+    finally:
+        conn.close()
 
 
 def fetch_all(conn: sqlite3.Connection, sql: str, params: tuple = ()) -> list[dict[str, Any]]:

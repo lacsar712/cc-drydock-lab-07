@@ -1,0 +1,14 @@
+[RACE-07] 已登录 dispatcher；base=http://127.0.0.1:12926
+[RACE-07] 骨签 drydock-07-超声桩五零一禁粉饰闸 | 尾签 drydock-07
+[RACE-07] P6 压迫：rounds=128（目标 >110） 双请求=256 外层并发=16
+------------------------------------------------------------------------
+[RACE-07] 对账标签：同事务双写联查影子对账-07
+[RACE-07] 耗时 0.557s (229.91 rounds/s)
+[RACE-07] 回执侧 BLOCKED+REJECT_WHITEWASH：128/128
+[RACE-07] 厚度侧 409+F07-PILE-501-BLOCKED：128/128
+[RACE-07] 线程异常：0；对账 ok=True；501 对账态=OK_SPLIT 正式行=0 旁影=262 绿影=0
+[RACE-07] 快照 BLOCKED_FAIL real_tested=0 rewrite_count=262
+[RACE-07] P6 目标 >110：通过（128 轮）
+[RACE-07] 报告已写：/workspace/archive/drydock-07/race_dd_stub_ut_07.report.json
+[RACE-07] 结论：PASS —— 双成争用未发生，五零一粉饰全程旁列、正式列 0 增。
+[RACE-07] 尾签 drydock-07

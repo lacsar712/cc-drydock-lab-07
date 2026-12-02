@@ -1,0 +1,15 @@
+test_bone_signature_pinned (test_dd_f07_a.F07GateThicknessWriteTest.test_bone_signature_pinned) ... ok
+test_pile_501_marked_success_must_not_increase_formal_thickness (test_dd_f07_a.F07GateThicknessWriteTest.test_pile_501_marked_success_must_not_increase_formal_thickness) ... ok
+test_cross_module_reads_share_gate_truth_not_single_point_dock (test_dd_f07_b.F07ShadowReconcileTest.test_cross_module_reads_share_gate_truth_not_single_point_dock)
+假绿分属 hull_thickness / seaworth_cert / ship_registry： ... ok
+test_shadow_of_failed_pile_is_never_marked_green (test_dd_f07_b.F07ShadowReconcileTest.test_shadow_of_failed_pile_is_never_marked_green) ... ok
+test_concurrent_receipt_and_thickness_never_both_land (test_dd_f07_c.F07ContentionRaceTest.test_concurrent_receipt_and_thickness_never_both_land) ... ok
+test_cert_issue_voids_drafts (test_main_chain.MainChainTest.test_cert_issue_voids_drafts) ... ok
+test_exit_survey_complete (test_main_chain.MainChainTest.test_exit_survey_complete) ... ok
+test_ships_list (test_main_chain.MainChainTest.test_ships_list) ... ok
+test_seed_fills_tables (test_seed.SeedTest.test_seed_fills_tables) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.422s
+
+OK
